@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Богдан Иванчихин - Мой сайт</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;700;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rubik', sans-serif;
+            background: repeating-linear-gradient(
+                45deg,
+                #ff8c00,
+                #ff8c00 40px,
+                #2ecc40 40px,
+                #2ecc40 80px
+            );
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                rgba(255, 140, 0, 0.3),
+                rgba(255, 140, 0, 0.3) 40px,
+                rgba(46, 204, 64, 0.3) 40px,
+                rgba(46, 204, 64, 0.3) 80px
+            );
+            animation: moveStripes 4s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes moveStripes {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-80px, -80px); }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Hero section */
+        .hero {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            border: 5px solid #ff8c00;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: repeating-linear-gradient(
+                90deg,
+                #ff8c00 0px,
+                #ff8c00 20px,
+                #2ecc40 20px,
+                #2ecc40 40px
+            );
+        }
+
+        .hero-avatar {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 6px solid #2ecc40;
+            box-shadow: 0 0 0 6px #ff8c00, 0 5px 20px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+            transition: transform 0.3s;
+        }
+
+        .hero-avatar:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .hero h1 {
+            font-size: 2.8em;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ff8c00, #2ecc40);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .hero .subtitle {
+            font-size: 1.4em;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .age-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff8c00, #ff6600);
+            color: white;
+            padding: 8px 25px;
+            border-radius: 50px;
+            font-size: 1.2em;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(255, 140, 0, 0.4);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Section cards */
+        .section-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 35px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            border-left: 8px solid #2ecc40;
+            transition: transform 0.3s;
+        }
+
+        .section-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .section-card:nth-child(even) {
+            border-left-color: #ff8c00;
+        }
+
+        .section-card h2 {
+            font-size: 2em;
+            font-weight: 900;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-card h2 .emoji {
+            font-size: 1.3em;
+        }
+
+        .section-card:nth-child(odd) h2 {
+            color: #2ecc40;
+        }
+
+        .section-card:nth-child(even) h2 {
+            color: #ff8c00;
+        }
+
+        /* Hobby cards */
+        .hobbies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .hobby-card {
+            background: linear-gradient(135deg, #fff, #f0f0f0);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            border: 3px solid transparent;
+            transition: all 0.3s;
+            cursor: default;
+        }
+
+        .hobby-card:hover {
+            transform: translateY(-8px) rotate(-2deg);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .hobby-card:nth-child(1) {
+            border-color: #ff8c00;
+        }
+        .hobby-card:nth-child(2) {
+            border-color: #2ecc40;
+        }
+        .hobby-card:nth-child(3) {
+            border-color: #ff8c00;
+        }
+
+        .hobby-icon {
+            font-size: 3.5em;
+            margin-bottom: 10px;
+        }
+
+        .hobby-card h3 {
+            font-size: 1.3em;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .hobby-card p {
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        /* Photo gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .gallery-item {
+            border-radius: 20px;
+            overflow: hidden;
+            border: 4px solid #ff8c00;
+            transition: all 0.3s;
+            background: #fff;
+            position: relative;
+        }
+
+        .gallery-item:nth-child(even) {
+            border-color: #2ecc40;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-caption {
+            padding: 12px 15px;
+            text-align: center;
+            font-weight: 700;
+            color: #333;
+            background: #fff;
+            font-size: 0.95em;
+        }
+
+        /* Fun facts */
+        .facts-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .facts-list li {
+            padding: 15px 20px;
+            margin-bottom: 12px;
+            background: linear-gradient(90deg, #fff8f0, #fff);
+            border-radius: 15px;
+            font-size: 1.1em;
+            border-left: 5px solid #ff8c00;
+            transition: transform 0.2s;
+        }
+
+        .facts-list li:nth-child(even) {
+            border-left-color: #2ecc40;
+            background: linear-gradient(90deg, #f0fff0, #fff);
+        }
+
+        .facts-list li:hover {
+            transform: translateX(10px);
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .footer p {
+            font-size: 1.1em;
+            color: #666;
+        }
+
+        .footer .name-highlight {
+            font-weight: 900;
+            background: linear-gradient(135deg, #ff8c00, #2ecc40);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #2ecc40;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ff8c00;
+            border-radius: 6px;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 1.8em; }
+            .gallery { grid-template-columns: 1fr; }
+            .hobbies-grid { grid-template-columns: 1fr; }
+            .container { padding: 10px; }
+            .hero, .section-card, .footer { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- Hero -->
+        <div class="hero">
+            <img src="img/wolf.jpg" alt="Аватарка" class="hero-avatar">
+            <h1>Богдан Иванчихин</h1>
+            <p class="subtitle">Ученик 4 класса, программист и боец!</p>
+            <div class="age-badge">10 лет</div>
+        </div>
+
+        <!-- About -->
+        <div class="section-card">
+            <h2><span class="emoji">&#128075;</span> Обо мне</h2>
+            <p style="font-size: 1.15em; line-height: 1.8; color: #444;">
+                Привет! Меня зовут <strong>Богдан</strong>, мне <strong>10 лет</strong> и я учусь в <strong>4 классе</strong>.
+                Я люблю создавать крутые штуки на компьютере, тренироваться в бразильском джиу-джитсу и
+                танцевать хип-хоп. Жизнь должна быть яркой и интересной!
+            </p>
+        </div>
+
+        <!-- Hobbies -->
+        <div class="section-card">
+            <h2><span class="emoji">&#127775;</span> Мои хобби</h2>
+            <div class="hobbies-grid">
+                <div class="hobby-card">
+                    <div class="hobby-icon">&#128187;</div>
+                    <h3>Программирование</h3>
+                    <p>Пишу код и создаю свои проекты. Компьютер &mdash; мой лучший инструмент!</p>
+                </div>
+                <div class="hobby-card">
+                    <div class="hobby-icon">&#129525;</div>
+                    <h3>Бразильское джиу-джитсу</h3>
+                    <p>Тренируюсь в борьбе BJJ. Сила, техника и дисциплина!</p>
+                </div>
+                <div class="hobby-card">
+                    <div class="hobby-icon">&#128131;</div>
+                    <h3>Хип-хоп танцы</h3>
+                    <p>Танцую в стиле хип-хоп. Ритм, движение и энергия!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gallery -->
+        <div class="section-card">
+            <h2><span class="emoji">&#128248;</span> Мои фотки</h2>
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="img/croc.jpg" alt="Боевой крокс">
+                    <div class="gallery-caption">Боевой крокс &#128526;</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="img/zhdun.jpg" alt="Ждун">
+                    <div class="gallery-caption">Передаём за проезд! &#128652;</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="img/monkey.jpg" alt="Крутая обезьяна">
+                    <div class="gallery-caption">Стиль и вайб &#128568;</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="img/wolf.jpg" alt="Волк">
+                    <div class="gallery-caption">Серьёзный взгляд &#128058;</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fun facts -->
+        <div class="section-card">
+            <h2><span class="emoji">&#9889;</span> Факты обо мне</h2>
+            <ul class="facts-list">
+                <li>&#128640; Начал программировать и уже создаю свои сайты</li>
+                <li>&#129525; Занимаюсь бразильским джиу-джитсу &mdash; это круче, чем кажется!</li>
+                <li>&#127925; Танцую хип-хоп и ловлю каждый бит</li>
+                <li>&#127891; Учусь в 4 классе и мне всего 10 лет</li>
+                <li>&#128293; Мечтаю стать крутым разработчиком</li>
+            </ul>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>&copy; 2026 <span class="name-highlight">Богдан Иванчихин</span>. Все права защищены. &#128640;</p>
+        </div>
+
+    </div>
+</body>
+</html>
